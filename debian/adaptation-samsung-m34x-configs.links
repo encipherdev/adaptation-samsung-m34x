@@ -1,0 +1,2 @@
+/usr/lib/adaptation-samsung-m34x/sources.list.d/community-samsung-m34x.list /etc/apt/sources.list.d/community-samsung-m34x.list
+/usr/lib/adaptation-samsung-m34x/trusted.gpg.d/community-samsung-m34x.gpg /etc/apt/trusted.gpg.d/community-samsung-m34x.gpg

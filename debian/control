@@ -1,0 +1,19 @@
+Source: adaptation-samsung-m34x
+Maintainer: encipherdev <encipherdev@users.noreply.github.com>
+Section: metapackages
+Priority: optional
+Build-Depends: debhelper (>= 10),
+               debhelper-compat (= 13),
+Standards-Version: 4.5.0.3
+
+Package: adaptation-samsung-m34x
+Architecture: arm64
+Depends: ${misc:Depends},
+         adaptation-hybris-api30-phone,
+         adaptation-samsung-m34x-configs (= ${binary:Version}),
+Description: Community adaptation for samsung-m34x - metapackage
+
+Package: adaptation-samsung-m34x-configs
+Architecture: arm64
+Depends: ${misc:Depends},
+Description: Community adaptation for samsung-m34x - adaptation configurations
