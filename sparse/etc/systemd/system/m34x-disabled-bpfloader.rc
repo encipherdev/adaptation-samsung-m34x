@@ -1,0 +1,3 @@
+# Disabled bpfloader for Halium/Droidian LXC container
+on load_bpf_programs
+    setprop bpf.progs_loaded 1

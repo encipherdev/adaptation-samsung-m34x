@@ -1,0 +1,6 @@
+debian/files
+debian/*.substvars
+debian/*.debhelper*
+debian/.debhelper/
+debian/adaptation-samsung-m34x/
+debian/adaptation-samsung-m34x-configs/

@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # Configure Android LXC container for Samsung Exynos 1280 (m34x)
+    LXC_CFG="/var/lib/lxc/android/config"
+    if [ -f "$LXC_CFG" ]; then
+        sed -i 's|lxc.mount.entry = /odm odm bind bind,optional 0 0|lxc.mount.entry = tmpfs odm tmpfs ro,mode=0755 0 0|' "$LXC_CFG"
+        grep -q 'lxc.cap.drop = sys_boot' "$LXC_CFG" || echo 'lxc.cap.drop = sys_boot' >> "$LXC_CFG"
+        grep -q 'm34x-disabled-bpfloader.rc' "$LXC_CFG" || {
+            echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-bpfloader.rc system/etc/init/bpfloader.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
+            echo 'lxc.mount.entry = /etc/systemd/system/m34x-vndservicemanager.rc vendor/etc/init/vndservicemanager.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
+            echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-tee.rc vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
+            echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-vk.rc vendor/etc/init/vaultkeeper_common.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
+        }
+    fi
+
+    # Install ABOX ALSA PulseAudio config
+    if [ -f /usr/share/adaptation-samsung-m34x/default.pa ]; then
+        rm -f /etc/pulse/default.pa
+        cp /usr/share/adaptation-samsung-m34x/default.pa /etc/pulse/default.pa
+    fi
+
+    # Enable m34x hardware services
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service || true
+    fi
+fi
+
+#DEBHELPER#
+exit 0

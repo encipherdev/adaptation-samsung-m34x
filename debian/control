@@ -9,7 +9,7 @@ Standards-Version: 4.5.0.3
 Package: adaptation-samsung-m34x
 Architecture: arm64
 Depends: ${misc:Depends},
-         adaptation-hybris-api30-phone,
+         adaptation-hybris-api32-phone,
          adaptation-samsung-m34x-configs (= ${binary:Version}),
 Description: Community adaptation for samsung-m34x - metapackage
 
