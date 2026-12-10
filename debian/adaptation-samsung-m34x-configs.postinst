@@ -35,9 +35,14 @@ if [ "$1" = "configure" ]; then
         chmod +x /usr/local/bin/phoc
     fi
 
+    if [ -f /usr/share/adaptation-samsung-m34x/droidian-camera.conf ]; then
+        cp /usr/share/adaptation-samsung-m34x/droidian-camera.conf /etc/droidian-camera.conf
+    fi
+
     # Enable m34x hardware services
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-powerkey.service || true
+        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-powerkey.service || true
+        systemctl mask mobile-power-saver.service android-cpuset.service || true
     fi
 fi
 

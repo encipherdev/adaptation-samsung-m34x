@@ -71,3 +71,4 @@ KERNEL=="st21nfc", MODE="0660"
 
 # Vibrator
 SUBSYSTEM=="leds", KERNEL=="vibrator*", ACTION=="add", RUN+="/bin/chgrp system /sys%p/activate /sys%p/duration /sys%p/state", RUN+="/bin/chmod g+w /sys%p/activate /sys%p/duration /sys%p/state"
+KERNEL=="gnss_ipc", MODE="0666"
