@@ -2,6 +2,13 @@
 set -e
 
 if [ "$1" = "configure" ]; then
+    # Prepare stock libsec-ril-impl.so for incoming SMS / SMSC shim
+    if [ -f /android/vendor/lib64/libsec-ril.so ] && [ ! -f /etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so ]; then
+        mkdir -p /etc/systemd/system/m34x-cfg/vendor_lib64
+        cp /android/vendor/lib64/libsec-ril.so /etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so
+        chmod 0644 /etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so
+    fi
+
     # Configure Android LXC container for Samsung Exynos 1280 (m34x)
     LXC_CFG="/var/lib/lxc/android/config"
     if [ -f "$LXC_CFG" ]; then
@@ -13,9 +20,10 @@ if [ "$1" = "configure" ]; then
             echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-tee.rc vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
             echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-vk.rc vendor/etc/init/vaultkeeper_common.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
         }
+        grep -q 'vendor_lib64' "$LXC_CFG" || echo 'lxc.mount.entry = overlay vendor/lib64 overlay lowerdir=/etc/systemd/system/m34x-cfg/vendor_lib64:/android/vendor/lib64 0 0' >> "$LXC_CFG"
     fi
 
-    # Install ABOX ALSA PulseAudio config
+    # Install clean ABOX ALSA PulseAudio config
     if [ -f /usr/share/adaptation-samsung-m34x/default.pa ]; then
         rm -f /etc/pulse/default.pa
         cp /usr/share/adaptation-samsung-m34x/default.pa /etc/pulse/default.pa
