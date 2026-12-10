@@ -1,0 +1,10 @@
+[Unit]
+Description=Enable Samsung s2mpu13-power-keys wakeup source and bind FIMC-IS camera sensors
+After=systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $(seq 1 30); do [ -w /sys/bus/platform/devices/s2mpu13-power-keys/power/wakeup ] && echo enabled > /sys/bus/platform/devices/s2mpu13-power-keys/power/wakeup && break; sleep 1; done; for d in /sys/devices/platform/is_sensor_*; do [ -e "$d/driver" ] || basename "$d" > /sys/bus/platform/drivers/FIMC-IS-SENSOR-MODULE/bind 2>/dev/null || true; done; chmod 0666 /sys/class/camera/flash/rear_flash 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

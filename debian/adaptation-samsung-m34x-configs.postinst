@@ -29,9 +29,15 @@ if [ "$1" = "configure" ]; then
         cp /usr/share/adaptation-samsung-m34x/default.pa /etc/pulse/default.pa
     fi
 
+    if [ -f /usr/share/adaptation-samsung-m34x/phoc-wrapper ]; then
+        mkdir -p /usr/local/bin
+        cp /usr/share/adaptation-samsung-m34x/phoc-wrapper /usr/local/bin/phoc
+        chmod +x /usr/local/bin/phoc
+    fi
+
     # Enable m34x hardware services
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service || true
+        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-powerkey.service || true
     fi
 fi
 
