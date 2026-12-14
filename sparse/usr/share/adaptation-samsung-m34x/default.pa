@@ -29,4 +29,5 @@ load-module module-filter-apply
 load-module module-bluez5-discover profile=a2dp_sink headset=auto enable_msbc=false sco_sink=sink.fake.sco sco_source=source.fake.sco
 
 set-default-sink sink.waydroid
+set-sink-volume sink.primary 65536
 set-default-source source.primary
