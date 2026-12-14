@@ -63,7 +63,7 @@ if [ "$1" = "configure" ]; then
 
     # Enable m34x hardware services
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-ril-setup.service || true
+        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-ril-setup.service m34x-waydroid-binder.service || true
         systemctl mask mobile-power-saver.service android-cpuset.service sleep.target suspend.target hibernate.target hybrid-sleep.target || true
     fi
 fi

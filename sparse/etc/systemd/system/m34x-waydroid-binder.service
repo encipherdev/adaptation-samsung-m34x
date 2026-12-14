@@ -1,0 +1,13 @@
+[Unit]
+Description=Allocate Waydroid binderfs nodes for Samsung m34x
+After=android-mount.service
+Before=waydroid-container.service
+ConditionPathExists=/dev/binderfs/binder-control
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -c 'import sys, os; sys.path.insert(0, "/usr/lib/waydroid"); import tools.helpers.drivers as d; d.allocBinderNodes(None, ["anbox-binder", "anbox-hwbinder", "anbox-vndbinder"]); [os.chmod("/dev/binderfs/"+n, 0o666) for n in ("anbox-binder", "anbox-hwbinder", "anbox-vndbinder")]; [os.symlink("/dev/binderfs/"+n, "/dev/"+n) for n in ("anbox-binder", "anbox-hwbinder", "anbox-vndbinder") if not os.path.exists("/dev/"+n)]'
+
+[Install]
+WantedBy=multi-user.target
