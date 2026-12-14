@@ -20,7 +20,22 @@ if [ "$1" = "configure" ]; then
             echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-tee.rc vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
             echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-vk.rc vendor/etc/init/vaultkeeper_common.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
         }
+        grep -q 'vendor/etc/init/cass.rc' "$LXC_CFG" || echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-tee.rc vendor/etc/init/cass.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
+        grep -q 'android.hardware.nfc@1.2-service-st.rc' "$LXC_CFG" || echo 'lxc.mount.entry = /etc/systemd/system/m34x-disabled-tee.rc vendor/etc/init/android.hardware.nfc@1.2-service-st.rc none bind,ro,optional 0 0' >> "$LXC_CFG"
         grep -q 'vendor_lib64' "$LXC_CFG" || echo 'lxc.mount.entry = overlay vendor/lib64 overlay lowerdir=/etc/systemd/system/m34x-cfg/vendor_lib64:/android/vendor/lib64 0 0' >> "$LXC_CFG"
+    fi
+
+    # Use lightweight PulseAudio resampler for Waydroid loopback
+    if [ -f /etc/pulse/daemon.conf ]; then
+        grep -q '^resample-method =' /etc/pulse/daemon.conf \
+            && sed -i 's/^resample-method =.*/resample-method = speex-float-1/' /etc/pulse/daemon.conf \
+            || echo 'resample-method = speex-float-1' >> /etc/pulse/daemon.conf
+    fi
+
+    # Disable Waydroid deep_buffer media so audio routes cleanly through sink.waydroid
+    if [ -d /var/lib/waydroid ]; then
+        grep -q '^audio.deep_buffer.media=' /var/lib/waydroid/waydroid_base.prop 2>/dev/null \
+            || echo 'audio.deep_buffer.media=false' >> /var/lib/waydroid/waydroid_base.prop
     fi
 
     # Install clean ABOX ALSA PulseAudio config
