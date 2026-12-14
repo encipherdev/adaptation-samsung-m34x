@@ -76,6 +76,14 @@ if [ "$1" = "configure" ]; then
         /usr/lib/adaptation-samsung-m34x/patch-ofonod.py || true
     fi
 
+    # Divert libgstcamerabin.so so Qt5 Multimedia selects qt5-cameraplugin-aal (libaalcamera.so)
+    if [ -f /usr/lib/aarch64-linux-gnu/qt5/plugins/mediaservice/libgstcamerabin.so ]; then
+        mkdir -p /usr/lib/adaptation-samsung-m34x
+        dpkg-divert --package adaptation-samsung-m34x-configs --rename \
+            --divert /usr/lib/adaptation-samsung-m34x/libgstcamerabin.so.disabled \
+            --add /usr/lib/aarch64-linux-gnu/qt5/plugins/mediaservice/libgstcamerabin.so || true
+    fi
+
     # Enable m34x hardware services
     if command -v systemctl >/dev/null 2>&1; then
         systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-ril-setup.service m34x-waydroid-binder.service || true
