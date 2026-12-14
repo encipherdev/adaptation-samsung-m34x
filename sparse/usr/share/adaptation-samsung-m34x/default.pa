@@ -2,7 +2,7 @@
 
 # Droidian ABOX ALSA PulseAudio config for Samsung Galaxy M34 5G (m34x)
 load-module module-device-restore
-load-module module-stream-restore
+load-module module-stream-restore restore_device=false
 load-module module-card-restore
 load-module module-augment-properties
 load-module module-switch-on-port-available
