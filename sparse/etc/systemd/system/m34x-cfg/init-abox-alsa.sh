@@ -31,5 +31,5 @@ amixer -c 0 cset "name=Stereo1 ADC R Mux" "ADC2" >/dev/null
 amixer -c 0 cset "name=Stereo1 ADC MIXL ADC1 Switch" 1 >/dev/null
 amixer -c 0 cset "name=Stereo1 ADC MIXR ADC1 Switch" 1 >/dev/null
 amixer -c 0 cset "name=MAINMIC Switch" 1 >/dev/null
-amixer -c 0 cset "name=IN2 Boost Volume" 16 >/dev/null
-amixer -c 0 cset "name=STO1 ADC Capture Volume" 47,47 >/dev/null
+amixer -c 0 cset "name=IN2 Boost Volume" 48 >/dev/null
+amixer -c 0 cset "name=STO1 ADC Capture Volume" 63,63 >/dev/null
