@@ -1,0 +1,13 @@
+[Unit]
+Description=Samsung m34x RIL impl setup before Android LXC
+After=android-mount.service
+Before=lxc@android.service
+ConditionPathExists=/android/vendor/lib64/libsec-ril.so
+ConditionPathExists=!/etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /etc/systemd/system/m34x-cfg/vendor_lib64 && cp /android/vendor/lib64/libsec-ril.so /etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so && chmod 0644 /etc/systemd/system/m34x-cfg/vendor_lib64/libsec-ril-impl.so'
+
+[Install]
+WantedBy=multi-user.target

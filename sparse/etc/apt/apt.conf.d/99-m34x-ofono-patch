@@ -1,0 +1,1 @@
+DPkg::Post-Invoke { "if [ -x /usr/lib/adaptation-samsung-m34x/patch-ofonod.py ]; then /usr/lib/adaptation-samsung-m34x/patch-ofonod.py || true; fi"; };

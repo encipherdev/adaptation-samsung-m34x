@@ -39,10 +39,32 @@ if [ "$1" = "configure" ]; then
         cp /usr/share/adaptation-samsung-m34x/droidian-camera.conf /etc/droidian-camera.conf
     fi
 
+    # Prevent UPower critical-battery / lid-switch sudden shutdowns
+    if [ -f /etc/UPower/UPower.conf ]; then
+        sed -i \
+            -e 's/^#\?IgnoreLid=.*/IgnoreLid=true/' \
+            -e 's/^#\?UsePercentageForPolicy=.*/UsePercentageForPolicy=false/' \
+            -e 's/^#\?PercentageCritical=.*/PercentageCritical=0/' \
+            -e 's/^#\?PercentageAction=.*/PercentageAction=0/' \
+            -e 's/^#\?CriticalPowerAction=.*/CriticalPowerAction=Ignore/' \
+            /etc/UPower/UPower.conf
+    fi
+
+    # Ensure droidian user dconf directory exists with proper ownership
+    if id -u 32011 >/dev/null 2>&1 && [ -d /home/droidian ]; then
+        mkdir -p /home/droidian/.config/dconf
+        chown -R 32011:32011 /home/droidian/.config
+    fi
+
+    # Apply oFono open_channel_cb UAF fix
+    if [ -x /usr/lib/adaptation-samsung-m34x/patch-ofonod.py ]; then
+        /usr/lib/adaptation-samsung-m34x/patch-ofonod.py || true
+    fi
+
     # Enable m34x hardware services
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-powerkey.service || true
-        systemctl mask mobile-power-saver.service android-cpuset.service || true
+        systemctl enable m34x-abox-mixer.service m34x-android-audio-hal.service m34x-call-audio.service m34x-powerkey.service m34x-gnss-fix.service m34x-ril-setup.service || true
+        systemctl mask mobile-power-saver.service android-cpuset.service sleep.target suspend.target hibernate.target hybrid-sleep.target || true
     fi
 fi
 
