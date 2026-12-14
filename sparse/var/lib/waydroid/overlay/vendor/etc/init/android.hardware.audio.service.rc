@@ -7,5 +7,6 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     ioprio rt 4
     task_profiles ProcessCapacityHigh HighPerformance
     setenv PULSE_SINK sink.waydroid
+    setenv PULSE_SOURCE source.primary
     setenv PULSE_LATENCY_MSEC 60
     onrestart restart audioserver
